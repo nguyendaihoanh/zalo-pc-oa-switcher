@@ -3,6 +3,7 @@ import AppKit
 // `--demo` runs the app on synthetic accounts in a temporary folder, without touching Zalo.
 // `--render-screenshots <folder> [--only <name>]` draws the README screenshots from the demo data
 // and exits.
+// `--oa-preview <folder>` draws the Zalo OA + CSKH Sidecar preview screenshots from demo data and exits.
 let arguments = CommandLine.arguments
 
 func value(after flag: String) -> String? {
@@ -10,7 +11,9 @@ func value(after flag: String) -> String? {
 }
 
 let screenshotFolder = value(after: "--render-screenshots").map { URL(fileURLWithPath: $0, isDirectory: true) }
+let oaPreviewFolder = value(after: "--oa-preview").map { URL(fileURLWithPath: $0, isDirectory: true) }
 let mode: AppDelegate.Mode = screenshotFolder.map { .screenshots($0, only: value(after: "--only")) }
+    ?? oaPreviewFolder.map { .oaPreview($0) }
     ?? (arguments.contains("--demo") ? .demo : .normal)
 
 MainActor.assumeIsolated {

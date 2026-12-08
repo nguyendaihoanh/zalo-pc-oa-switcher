@@ -2,7 +2,7 @@
 
 # Zalo Switcher
 
-Dùng nhiều tài khoản Zalo cùng lúc trên một máy Mac. Mỗi tài khoản mở trong một cửa sổ Zalo riêng, đã đăng nhập sẵn và nhận tin nhắn như bình thường. Bạn không phải đăng xuất, nhập lại mật khẩu hay quét lại mã QR, và không mất tin nhắn, ảnh hay tệp nào.
+Dùng nhiều tài khoản Zalo PC cùng lúc trên một máy Mac (và Windows), **kèm cửa sổ Zalo OA Workspace & Trợ lý CSKH tích hợp ngay trên macOS**. Mỗi tài khoản cá nhân mở trong một cửa sổ Zalo riêng, đã đăng nhập sẵn và nhận tin nhắn như bình thường; song song đó, cửa sổ Zalo OA chạy phiên web `oa.zalo.me` độc lập để chat và chốt đơn ngay trong cùng ứng dụng.
 
 <p align="center"><img src="docs/screenshots/song-song.png" width="860" alt="Hai tài khoản Zalo mở cùng lúc, mỗi tài khoản một cửa sổ, với cửa sổ Zalo Switcher ở giữa"></p>
 <p align="center"><sub>Minh họa với dữ liệu giả lập.</sub></p>
@@ -26,6 +26,7 @@ Có hai cách dùng, chung một mã nguồn:
 - [Cách hoạt động](#cách-hoạt-động)
 - [Cài đặt](#cài-đặt)
 - [Sử dụng](#sử-dụng)
+- [Zalo OA Workspace & Trợ lý CSKH (macOS)](#zalo-oa-workspace--trợ-lý-cskh-macos)
 - [Bản demo](#bản-demo)
 - [Dùng bằng dòng lệnh](#dùng-bằng-dòng-lệnh)
 - [Dung lượng ổ đĩa](#dung-lượng-ổ-đĩa)
@@ -160,14 +161,14 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 Bạn cần bộ công cụ lập trình của Apple để có `swift`: Xcode, hoặc Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/ducngfi/zalo-multi-accounts.git
+git clone https://github.com/nguyendaihoanh/zalo-pc-oa-switcher.git
 ```
 
 ```bash
-zalo-multi-accounts/macos/scripts/install.sh
+zalo-pc-oa-switcher/macos/scripts/install.sh
 ```
 
-Lệnh này build ứng dụng và công cụ dòng lệnh, cài `~/Applications/Zalo Switcher.app` và `~/.local/bin/zalo-profiles`, rồi mở ứng dụng. Ứng dụng tự build trên máy của bạn mở được ngay, không có cảnh báo bảo mật. Muốn build mà không cài, chạy `macos/scripts/build.sh` (kết quả nằm trong `macos/build/`).
+Lệnh này build ứng dụng và công cụ dòng lệnh, cài `~/Applications/Zalo Switcher.app` và `~/.local/bin/zalo-profiles`, rồi mở ứng dụng. Ứng dụng tự build trên máy của bạn mở được ngay, không có cảnh báo bảo mật. Nếu máy chỉ cài Command Line Tools (Apple Silicon), dùng `macos/scripts/build_local.sh`; nếu cài Xcode đầy đủ, dùng `macos/scripts/build.sh` (kết quả nằm trong `macos/build/`).
 
 ## Sử dụng
 
@@ -215,6 +216,25 @@ Bấm **Cài đặt** trong cửa sổ (hoặc ⌘,) để:
 Ứng dụng có cả giao diện sáng và tối, theo cài đặt của máy Mac:
 
 <p align="center"><img src="docs/screenshots/cua-so-chinh-toi.png" width="560" alt="Cửa sổ Zalo Switcher ở giao diện tối"></p>
+
+## Zalo OA Workspace & Trợ lý CSKH (macOS)
+
+Trên macOS, cửa sổ chính hiển thị thêm thẻ **Zalo Official Account** ngay bên dưới danh sách tài khoản Zalo PC (cùng mục **Mở Zalo OA…** / **Đóng Zalo OA** trong thanh menu và phím tắt `⌘1`).
+
+- **Cửa sổ Zalo OA độc lập (`WKWebView`):** Mở trực tiếp `oa.zalo.me/chat`, `oa.zalo.me/manage` và `oa.zalo.me/manage/setting` với bộ nhớ cookie riêng, không can thiệp DOM của Zalo.
+- **Theo dõi dung lượng & giải phóng RAM:** Thẻ OA hiển thị dung lượng bộ nhớ đệm (`WebKit` / `Caches`) và mức RAM đang dùng; khi bấm **Đóng**, cửa sổ WebView được giải phóng hoàn toàn để tiết kiệm RAM nhưng vẫn giữ nguyên phiên đăng nhập.
+- **Sidecar CSKH bật/tắt tùy ý gồm 4 tab:**
+  1. **Sản phẩm:** Đọc danh mục JSON cục bộ, lọc theo nhóm hàng, chọn biến thể/số lượng, tính nhanh tổng tiền (tùy chọn tách trước VAT) và chép báo giá một chạm.
+  2. **Kịch bản:** Bộ câu trả lời nhanh (`/chao`, `/tu-van`, `/bao-gia`...) và truy vấn `#baogia`, `#diachi` hỗ trợ biến động (`{{ten_shop}}`, `{{hotline}}`, `{{email}}`, `{{website}}`, `{{dia_chi}}`, `{{ngan_hang}}`, `{{mst}}`).
+  3. **Ảnh SP:** Xem lưới ảnh theo sản phẩm và bấm **Chép ảnh (⌘V)** để dán thẳng vào khung chat OA hoặc mở qua hộp thoại chọn tệp.
+  4. **Thông tin:** Chép nhanh thông tin cửa hàng, MST, địa chỉ, tài khoản ngân hàng và mẫu thông tin thanh toán / xuất hóa đơn.
+- **Tự cấu hình không cần sửa code:** Bấm **Cấu hình** ngay trong thanh công cụ OA (hoặc **⋯ → Cấu hình Zalo OA…** ở thẻ OA) để điền thông tin cửa hàng, liên kết file/thư mục JSON riêng, hoặc bấm **Tạo bộ file mẫu…** để xuất `products.example.json` và `playbooks.example.json`. Cấu hình được lưu tại:
+
+```text
+~/Library/Application Support/Zalo Profiles/oa-workspace.json
+```
+
+Thư mục [`examples/`](examples) đi kèm các tệp JSON mẫu (`oa-workspace.example.json`, `products.example.json`, `playbooks.example.json`) để tham khảo định dạng.
 
 ## Bản demo
 
@@ -344,8 +364,9 @@ docs/screenshots/make-screenshots.sh
 ## Cấu trúc dự án
 
 ```
-macos/              ứng dụng macOS và công cụ dòng lệnh (Swift package)
+macos/              ứng dụng macOS, Zalo OA Workspace và công cụ dòng lệnh (Swift package)
 windows/            ứng dụng Windows và công cụ dòng lệnh (.NET 8, WPF)
+examples/           tệp JSON mẫu cho Zalo OA Workspace & Trợ lý CSKH
 docs/               cách hoạt động của tài khoản, giống nhau trên mọi nền tảng
 docs/screenshots/   ảnh minh họa của README và cách tạo lại chúng
 assets/icon/        biểu tượng ứng dụng: bản gốc SVG và các biểu tượng đã xuất cho macOS và Windows
@@ -353,6 +374,11 @@ assets/icon/        biểu tượng ứng dụng: bản gốc SVG và các biể
 
 Mỗi nền tảng giữ mã nguồn, script build và kiểm thử trong thư mục riêng. Phần dùng chung là cách hoạt động và định dạng tệp trong [docs/how-it-works.md](docs/how-it-works.md), cùng biểu tượng trong `assets/icon/`. Cách build và kiểm thử có trong [macos/README.md](macos/README.md) và [windows/README.md](windows/README.md).
 
+## Nguồn & Bản quyền
+
+- **Kho mã nguồn gốc:** [ducngfi/zalo-multi-accounts](https://github.com/ducngfi/zalo-multi-accounts) — tác giả `ducngfi` (2026), phát hành theo giấy phép **MIT License**.
+- **Phần bổ sung trong phiên bản này:** Tích hợp cửa sổ **Zalo OA Workspace** (`WKWebView` độc lập, đo dung lượng cache & RAM, giải phóng WebView khi đóng) và **Sidecar CSKH** cấu hình linh hoạt cho người dùng cuối qua giao diện Settings và tệp JSON ngoài.
+
 ## Giấy phép
 
-[MIT](LICENSE). Phần mềm được cung cấp “nguyên trạng”, không có bất kỳ bảo hành nào.
+[MIT](LICENSE) (`Copyright (c) 2026 ducngfi`). Phần mềm được cung cấp “nguyên trạng”, không có bất kỳ bảo hành nào.

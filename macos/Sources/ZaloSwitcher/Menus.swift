@@ -23,13 +23,25 @@ final class ActionItem: NSMenuItem {
 @MainActor
 final class StatusMenuController: NSObject, NSMenuDelegate {
     private let model: AppModel
+    private let oaModel: OAWorkspaceModel
     private let openWindow: () -> Void
+    private let openOAWorkspace: () -> Void
+    private let closeOAWorkspace: () -> Void
     private var item: NSStatusItem?
     private var observation: AnyCancellable?
 
-    init(model: AppModel, openWindow: @escaping () -> Void) {
+    init(
+        model: AppModel,
+        oaModel: OAWorkspaceModel,
+        openWindow: @escaping () -> Void,
+        openOAWorkspace: @escaping () -> Void,
+        closeOAWorkspace: @escaping () -> Void
+    ) {
         self.model = model
+        self.oaModel = oaModel
         self.openWindow = openWindow
+        self.openOAWorkspace = openOAWorkspace
+        self.closeOAWorkspace = closeOAWorkspace
         super.init()
         observation = model.objectWillChange.sink { [weak self] _ in
             DispatchQueue.main.async { self?.updateButton() }
@@ -89,6 +101,12 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         }
         menu.addItem(.separator())
         menu.addItem(ActionItem("Mở cửa sổ Zalo Switcher…") { [openWindow] in openWindow() })
+        if oaModel.isWindowOpen {
+            menu.addItem(ActionItem("Hiện Zalo OA…", checked: true) { [openOAWorkspace] in openOAWorkspace() })
+            menu.addItem(ActionItem("Đóng Zalo OA") { [closeOAWorkspace] in closeOAWorkspace() })
+        } else {
+            menu.addItem(ActionItem("Mở Zalo OA…") { [openOAWorkspace] in openOAWorkspace() })
+        }
         menu.addItem(.separator())
         addAccounts(to: menu)
         menu.addItem(.separator())
@@ -167,6 +185,7 @@ enum MainMenu {
         window.addItem(withTitle: "Đóng", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         window.addItem(.separator())
         window.addItem(withTitle: "Cửa sổ Zalo Switcher", action: #selector(AppDelegate.showMainWindow(_:)), keyEquivalent: "0")
+        window.addItem(withTitle: "Zalo OA Workspace", action: #selector(AppDelegate.showOAWorkspace(_:)), keyEquivalent: "1")
         add(window, titled: "Cửa sổ", to: main)
         NSApp.windowsMenu = window
 

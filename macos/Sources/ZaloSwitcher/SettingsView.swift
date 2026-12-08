@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var settings: AppSettings
+    var oaModel: OAWorkspaceModel? = nil
     /// Drawn on its own for the screenshots, without the Done button's sheet.
     var showsDoneButton = true
 
@@ -48,6 +49,24 @@ struct SettingsView: View {
                     }
                     LabeledContent("Dữ liệu của Zalo chính") {
                         Button("Mở trong Finder") { model.showZaloDataFolder() }
+                    }
+                }
+                if let oaModel {
+                    Section("Zalo OA") {
+                        LabeledContent("Cấu hình Zalo OA & CSKH") {
+                            Button("Cấu hình…") {
+                                model.showingSettings = false
+                                DispatchQueue.main.async {
+                                    oaModel.showingSettings = true
+                                }
+                            }
+                        }
+                        LabeledContent("Thư mục dữ liệu OA") {
+                            Button("Mở trong Finder") {
+                                try? FileManager.default.createDirectory(at: OAWorkspaceConfigStore.profilesFolderURL, withIntermediateDirectories: true)
+                                NSWorkspace.shared.open(OAWorkspaceConfigStore.profilesFolderURL)
+                            }
+                        }
                     }
                 }
                 Section {

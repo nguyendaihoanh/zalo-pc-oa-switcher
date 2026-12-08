@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION="1.2.0"   # shown in Finder; raise it, and BUILD, for every release
-BUILD="3"
+VERSION="1.3.0"   # shown in Finder; raise it, and BUILD, for every release
+BUILD="4"
 
 ARCHS=(--arch arm64 --arch x86_64)
 swift build -c release "${ARCHS[@]}" --product ZaloSwitcher
@@ -60,8 +60,9 @@ PLIST
 
 # Ad-hoc signature, so macOS runs it on this Mac. It isn't notarized, so a downloaded copy gets
 # a security warning the first time it opens (the README explains how to open it).
-codesign --force --sign - "$APP"
+codesign --force --sign - --deep "$APP"
 codesign --force --sign - build/zalo-profiles
+codesign --verify --deep --strict "$APP"
 
 echo "Built: $APP"
 echo "Built: build/zalo-profiles"

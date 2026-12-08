@@ -1,0 +1,56 @@
+{
+  "scenarios": [
+    {
+      "id": "sc_welcome",
+      "shortcut": "/chao",
+      "title": "Chào khách & hỏi nhu cầu",
+      "text": "Chào anh/chị, cảm ơn anh/chị đã liên hệ {{ten_shop}}. Anh/chị đang quan tâm sản phẩm hoặc dịch vụ nào để bên em tư vấn cấu hình và báo giá chính xác ạ?"
+    },
+    {
+      "id": "sc_consult",
+      "shortcut": "/tu-van",
+      "title": "Xin thông tin tư vấn nhanh",
+      "text": "Dạ anh/chị cho em xin thêm nhu cầu sử dụng, số lượng dự kiến và khu vực nhận hàng để bên em kiểm tra tồn kho và đề xuất phương án phù hợp nhất ạ."
+    },
+    {
+      "id": "sc_quote",
+      "shortcut": "/bao-gia",
+      "title": "Hướng dẫn nhận báo giá",
+      "text": "Để nhận báo giá chính thức từ {{ten_shop}}, anh/chị gửi giúp tên sản phẩm hoặc mã SKU + số lượng (kèm thông tin xuất hóa đơn nếu cần). Hotline hỗ trợ: {{hotline}}."
+    },
+    {
+      "id": "sc_shipping",
+      "shortcut": "/giao-hang",
+      "title": "Xác nhận giao nhận & kiểm tra hàng",
+      "text": "Anh/chị vui lòng gửi Tên người nhận + Số điện thoại + Địa chỉ chi tiết để bên em lên đơn và gửi mã vận đơn theo dõi. Khi nhận hàng anh/chị quay giúp video mở hộp để được hỗ trợ bảo hành nhanh nhất ạ."
+    },
+    {
+      "id": "sc_thanks",
+      "shortcut": "/cam-on",
+      "title": "Cảm ơn & hỗ trợ sau bán",
+      "text": "Cảm ơn anh/chị đã tin tưởng {{ten_shop}}. Trong quá trình sử dụng nếu cần hỗ trợ kỹ thuật hoặc bảo hành, anh/chị nhắn trực tiếp tại đây hoặc liên hệ {{hotline}}."
+    }
+  ],
+  "quick_queries": [
+    {
+      "syntax": "#baogia",
+      "summary": "Yêu cầu báo giá sản phẩm",
+      "text": "Anh/chị nhắn giúp tên sản phẩm, số lượng và yêu cầu xuất hóa đơn (nếu có) để {{ten_shop}} gửi báo giá chi tiết. Xem thêm tại {{website}} hoặc liên hệ {{hotline}}."
+    },
+    {
+      "syntax": "#sanpham",
+      "summary": "Thông tin danh mục sản phẩm",
+      "text": "Anh/chị có thể xem danh mục sản phẩm mới nhất của {{ten_shop}} tại {{website}} hoặc nhắn trực tiếp nhu cầu tại đây để nhân viên gửi ảnh và thông số chi tiết."
+    },
+    {
+      "syntax": "#diachi",
+      "summary": "Địa chỉ & giờ làm việc",
+      "text": "Địa chỉ {{ten_shop}}: {{dia_chi}}. Liên hệ trước khi qua qua Hotline: {{hotline}}."
+    },
+    {
+      "syntax": "#lienhe",
+      "summary": "Thông tin liên hệ & chuyển khoản",
+      "text": "Hotline: {{hotline}} · Email: {{email}} · Thanh toán: {{ngan_hang}}."
+    }
+  ]
+}

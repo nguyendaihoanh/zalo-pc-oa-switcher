@@ -4,17 +4,20 @@ import SwiftUI
 import ZaloProfilesCore
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     enum Mode {
         case normal
         case demo
         case screenshots(URL, only: String?)
+        case oaPreview(URL)
     }
 
     private let mode: Mode
     private var settings: AppSettings!
     private var model: AppModel!
     private var window: NSWindow?
+    private var oaWindow: NSWindow?
+    private var oaModel: OAWorkspaceModel!
     private var statusMenu: StatusMenuController?
     private var observations: Set<AnyCancellable> = []
 
@@ -29,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .normal:
             isDemo = false
             manager = ProfileManager()
-        case .demo, .screenshots:
+        case .demo, .screenshots, .oaPreview:
             isDemo = true
             do {
                 manager = try Demo.makeManager()
@@ -42,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings = AppSettings(isDemo: isDemo)
         model = AppModel(manager: manager, isDemo: isDemo)
         model.setLowSpaceThreshold(gigabytes: settings.lowSpaceGB)
+        oaModel = OAWorkspaceModel(isDemo: isDemo)
 
         if case .screenshots(let folder, let only) = mode {
             NSApp.setActivationPolicy(.accessory)
@@ -56,9 +60,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
+        if case .oaPreview(let folder) = mode {
+            NSApp.setActivationPolicy(.accessory)
+            Task {
+                do {
+                    try await Screenshots.renderOAPreview(model: model, settings: settings, into: folder)
+                } catch {
+                    FileHandle.standardError.write(Data("\(error)\n".utf8))
+                }
+                NSApp.terminate(nil)
+            }
+            return
+        }
+
         NSApp.mainMenu = MainMenu.make()
         model.start()
-        statusMenu = StatusMenuController(model: model) { [weak self] in self?.showMainWindow(nil) }
+        statusMenu = StatusMenuController(
+            model: model,
+            oaModel: oaModel,
+            openWindow: { [weak self] in self?.showMainWindow(nil) },
+            openOAWorkspace: { [weak self] in self?.showOAWorkspace(nil) },
+            closeOAWorkspace: { [weak self] in self?.closeOAWorkspace(nil) }
+        )
+
+        oaModel.$config
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.oaWindow?.title = self.oaModel.windowTitle
+            }
+            .store(in: &observations)
 
         settings.$showDockIcon
             .sink { [weak self] show in self?.applyDockIcon(show) }
@@ -102,6 +132,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.makeKeyAndOrderFront(nil)
     }
 
+    @objc func showOAWorkspace(_ sender: Any?) {
+        let oaWindow = self.oaWindow ?? makeOAWindow()
+        self.oaWindow = oaWindow
+        oaModel.markOpened()
+        NSApp.activate(ignoringOtherApps: true)
+        oaWindow.makeKeyAndOrderFront(nil)
+    }
+
+    @objc func closeOAWorkspace(_ sender: Any?) {
+        oaWindow?.close()
+        oaWindow = nil
+        oaModel.markClosed()
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        if let closing = notification.object as? NSWindow, closing == oaWindow {
+            oaWindow = nil
+            oaModel.markClosed()
+        }
+    }
+
     @objc func showSettings(_ sender: Any?) {
         showMainWindow(nil)
         model.showingSettings = true
@@ -120,10 +171,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                               styleMask: [.titled, .closable, .miniaturizable, .resizable],
                               backing: .buffered, defer: false)
         window.title = model.isDemo ? "Zalo Switcher — Bản demo" : "Zalo Switcher"
-        window.contentView = NSHostingView(rootView: MainView(model: model, settings: settings))
+        window.contentView = NSHostingView(rootView: MainView(
+            model: model,
+            settings: settings,
+            oaModel: oaModel,
+            openOAWorkspace: { [weak self] in self?.showOAWorkspace(nil) },
+            closeOAWorkspace: { [weak self] in self?.closeOAWorkspace(nil) }
+        ))
         window.isReleasedWhenClosed = false
         window.center()
         window.setFrameAutosaveName(model.isDemo ? "DemoWindow" : "MainWindow")
+        return window
+    }
+
+    private func makeOAWindow() -> NSWindow {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1180, height: 760),
+                              styleMask: [.titled, .closable, .miniaturizable, .resizable],
+                              backing: .buffered, defer: false)
+        window.title = oaModel.windowTitle
+        window.delegate = self
+        window.contentView = NSHostingView(rootView: OAWorkspaceView(model: oaModel, showAccountsWindow: { [weak self] in
+            self?.showMainWindow(nil)
+        }))
+        window.isReleasedWhenClosed = false
+        window.center()
+        window.setFrameAutosaveName("OAWorkspaceWindow")
         return window
     }
 

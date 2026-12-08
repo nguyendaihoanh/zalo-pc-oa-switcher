@@ -5,6 +5,9 @@ import ZaloProfilesCore
 struct MainView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var settings: AppSettings
+    var oaModel: OAWorkspaceModel? = nil
+    var openOAWorkspace: (() -> Void)? = nil
+    var closeOAWorkspace: (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,6 +25,13 @@ struct MainView: View {
                     ForEach(model.statuses, id: \.profile.id) { status in
                         AccountRow(model: model, status: status)
                     }
+                    if let oaModel, let openOAWorkspace, let closeOAWorkspace {
+                        OAAccountRow(
+                            oaModel: oaModel,
+                            openOAWorkspace: openOAWorkspace,
+                            closeOAWorkspace: closeOAWorkspace
+                        )
+                    }
                     Text("Mỗi tài khoản chạy trong một cửa sổ Zalo riêng, cùng lúc với các tài khoản khác, và không cần đăng nhập lại. “Zalo chính” là tài khoản mở ra khi bạn bấm biểu tượng Zalo trong Dock. Gọi thoại và gọi video chỉ ổn định ở một cửa sổ Zalo tại một thời điểm.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -33,7 +43,15 @@ struct MainView: View {
         }
         .frame(minWidth: 680, minHeight: 480)
         .sheet(isPresented: $model.showingSettings) {
-            SettingsView(model: model, settings: settings)
+            SettingsView(model: model, settings: settings, oaModel: oaModel)
+        }
+        .sheet(isPresented: Binding(
+            get: { (oaModel?.showingSettings ?? false) && !(oaModel?.isWindowOpen ?? false) },
+            set: { oaModel?.showingSettings = $0 }
+        )) {
+            if let oaModel {
+                OASettingsSheet(model: oaModel)
+            }
         }
     }
 
@@ -294,5 +312,107 @@ struct Avatar: View {
                         .overlay(Circle().strokeBorder(Color(nsColor: .controlBackgroundColor), lineWidth: 2))
                 }
             }
+    }
+}
+
+private struct OAAccountRow: View {
+    @ObservedObject var oaModel: OAWorkspaceModel
+    let openOAWorkspace: () -> Void
+    let closeOAWorkspace: () -> Void
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Text("OA")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 42, height: 42)
+                .background(Circle().fill(Color.accentColor.gradient))
+                .overlay(alignment: .bottomTrailing) {
+                    if oaModel.isWindowOpen {
+                        Circle()
+                            .fill(Color.green)
+                            .frame(width: 12, height: 12)
+                            .overlay(Circle().strokeBorder(Color(nsColor: .controlBackgroundColor), lineWidth: 2))
+                    }
+                }
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 8) {
+                    Text(oaModel.cardTitle)
+                        .font(.headline)
+                    Badge(
+                        text: oaModel.isWindowOpen ? "Đang mở" : "Đã đóng",
+                        color: oaModel.isWindowOpen ? .green : .gray
+                    )
+                    Badge(text: "OA", color: .blue)
+                }
+                Text(details)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 12)
+
+            HStack(spacing: 8) {
+                if oaModel.isWindowOpen {
+                    Button("Hiện", action: openOAWorkspace)
+                    Button("Đóng", action: closeOAWorkspace)
+                } else {
+                    Button("Mở OA", action: openOAWorkspace)
+                        .buttonStyle(.borderedProminent)
+                        .help("Mở cửa sổ Zalo OA & Trợ lý CSKH (⌘1)")
+                }
+
+                Menu {
+                    Button("Cấu hình Zalo OA…") {
+                        if oaModel.isWindowOpen {
+                            openOAWorkspace()
+                        }
+                        oaModel.showingSettings = true
+                    }
+                    Button("Mở thư mục cấu hình…") {
+                        try? FileManager.default.createDirectory(at: OAWorkspaceConfigStore.profilesFolderURL, withIntermediateDirectories: true)
+                        NSWorkspace.shared.open(OAWorkspaceConfigStore.profilesFolderURL)
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color(nsColor: .controlBackgroundColor)))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .strokeBorder(
+                    oaModel.isWindowOpen ? Color.green.opacity(0.6) : Color.primary.opacity(0.08),
+                    lineWidth: oaModel.isWindowOpen ? 1.5 : 1
+                )
+        )
+    }
+
+    private var details: String {
+        var parts: [String] = []
+        if let disk = oaModel.diskUsageBytes, disk > 0 {
+            parts.append(Disk.format(disk))
+        }
+        if oaModel.isWindowOpen, let ram = oaModel.ramUsageBytes, ram > 0 {
+            parts.append("RAM \(Disk.format(ram))")
+        }
+        if let masked = oaModel.maskedOAID {
+            parts.append(masked)
+        }
+        if !oaModel.isWindowOpen, let used = oaModel.lastUsedAt {
+            let formatter = RelativeDateTimeFormatter()
+            formatter.locale = AppModel.vietnamese
+            parts.append("Mở gần nhất \(formatter.localizedString(for: used, relativeTo: Date()))")
+        }
+        if parts.isEmpty {
+            parts.append("oa.zalo.me · Trợ lý CSKH tùy biến")
+        }
+        return parts.joined(separator: " · ")
     }
 }

@@ -32,6 +32,56 @@ enum Screenshots {
         }
     }
 
+    /// Renders main window and CSKH Sidecar tabs of Zalo OA Workspace using synthetic demo data.
+    static func renderOAPreview(model: AppModel, settings: AppSettings, into folder: URL) async throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        model.refreshNow()
+
+        let oaModel = OAWorkspaceModel(isDemo: true)
+        oaModel.markOpened()
+        try? await Task.sleep(nanoseconds: 250_000_000)
+
+        let main = NSSize(width: 860, height: 560)
+        try await snapshot(
+            MainView(model: model, settings: settings, oaModel: oaModel, openOAWorkspace: {}, closeOAWorkspace: {}),
+            size: main,
+            title: "Zalo Switcher",
+            appearance: .aqua,
+            to: folder.appendingPathComponent("preview_main_window.png")
+        )
+
+        let oaSize = NSSize(width: 1180, height: 760)
+        if let first = oaModel.products.first {
+            oaModel.selectProduct(first)
+        }
+        oaModel.selectedTab = .products
+        try await snapshot(
+            OAWorkspaceView(model: oaModel, showAccountsWindow: {}, previewWebPlaceholder: true),
+            size: oaSize,
+            title: oaModel.windowTitle,
+            appearance: .aqua,
+            to: folder.appendingPathComponent("preview_oa_products.png")
+        )
+
+        oaModel.selectedTab = .playbooks
+        try await snapshot(
+            OAWorkspaceView(model: oaModel, showAccountsWindow: {}, previewWebPlaceholder: true),
+            size: oaSize,
+            title: "\(oaModel.windowTitle) — Kịch bản",
+            appearance: .aqua,
+            to: folder.appendingPathComponent("preview_oa_playbooks.png")
+        )
+
+        oaModel.selectedTab = .info
+        try await snapshot(
+            OAWorkspaceView(model: oaModel, showAccountsWindow: {}, previewWebPlaceholder: true),
+            size: oaSize,
+            title: "\(oaModel.windowTitle) — Thông tin",
+            appearance: .aqua,
+            to: folder.appendingPathComponent("preview_oa_info.png")
+        )
+    }
+
     /// Draws as the active window, so buttons and switches have their normal colours.
     private final class ActiveWindow: NSWindow {
         override var isKeyWindow: Bool { true }

@@ -1,0 +1,59 @@
+[
+  {
+    "sku": "SP-001",
+    "slug": "thiet-bi-van-phong-pro-s1",
+    "name": "Thiết bị Văn phòng Pro S1",
+    "category_name": "Thiết bị",
+    "fulfillment_label": "Sẵn hàng",
+    "fulfillment_type": "in_stock",
+    "price_vnd": 8990000,
+    "vat_rate": 8,
+    "vat_eligible": true,
+    "summary": "Phiên bản tiêu chuẩn phù hợp doanh nghiệp vừa và nhỏ, hỗ trợ kết nối không dây và bảo hành 12 tháng chính hãng.",
+    "media_folder": "sp-001",
+    "sort_order": 1,
+    "variants": [
+      {
+        "sku": "SP-001-STD",
+        "label": "Bản Tiêu chuẩn",
+        "price_vnd": 8990000,
+        "stock_status": "in_stock"
+      },
+      {
+        "sku": "SP-001-PRO",
+        "label": "Bản Kèm phụ kiện",
+        "price_vnd": 11490000,
+        "stock_status": "in_stock"
+      }
+    ]
+  },
+  {
+    "sku": "SP-002",
+    "slug": "bo-kit-tich-hop-smart-k2",
+    "name": "Bộ Kit Tích hợp Smart K2",
+    "category_name": "Giải pháp",
+    "fulfillment_label": "Đặt trước",
+    "fulfillment_type": "pre_order",
+    "price_vnd": 14500000,
+    "vat_rate": 8,
+    "vat_eligible": true,
+    "summary": "Giải pháp đồng bộ dữ liệu cho cửa hàng bán lẻ, cài đặt nhanh trong 15 phút và có hóa đơn VAT đầy đủ.",
+    "media_folder": "sp-002",
+    "sort_order": 2
+  },
+  {
+    "sku": "SP-003",
+    "slug": "goi-bao-tri-va-vat-tu-dinh-ky",
+    "name": "Gói Bảo trì & Vật tư Định kỳ",
+    "category_name": "Phụ kiện & Dịch vụ",
+    "fulfillment_label": "Liên hệ báo giá",
+    "fulfillment_type": "contact_quote",
+    "price_vnd": null,
+    "vat_rate": 8,
+    "vat_eligible": true,
+    "price_range_note": "Báo giá theo số lượng thiết bị",
+    "summary": "Cung cấp vật tư thay thế chính hãng và kiểm tra định kỳ theo hợp đồng doanh nghiệp.",
+    "media_folder": "sp-003",
+    "sort_order": 3
+  }
+]

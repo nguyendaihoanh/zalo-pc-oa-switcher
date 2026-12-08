@@ -1,0 +1,20 @@
+{
+  "oaName": "Cửa hàng Công nghệ Mẫu",
+  "oaId": "1234567890123456789",
+  "websiteURL": "https://example.com",
+  "defaultTaxRate": 8,
+  "showTaxBreakdown": true,
+  "bankTransferThresholdVND": 5000000,
+  "productsPath": "~/Documents/OA_Data/products.example.json",
+  "mediaDirectoryPath": "~/Documents/OA_Data/media",
+  "playbookFilePath": "~/Documents/OA_Data/playbooks.example.json",
+  "businessInfo": {
+    "companyName": "CÔNG TY TNHH CÔNG NGHỆ MẪU",
+    "taxCode": "0101234567",
+    "address": "123 Đường Mẫu, Quận 1, TP. Hồ Chí Minh",
+    "bankAccount": "Ngân hàng Mẫu — STK: 0000123456 — Chủ TK: CÔNG TY TNHH CÔNG NGHỆ MẪU",
+    "hotline": "0900.000.000",
+    "email": "lienhe@example.com",
+    "invoiceNote": "Xuất hóa đơn GTGT điện tử theo yêu cầu. Đơn từ 5.000.000đ vui lòng chuyển khoản vào tài khoản công ty."
+  }
+}

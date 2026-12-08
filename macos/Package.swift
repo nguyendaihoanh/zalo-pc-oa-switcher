@@ -11,7 +11,11 @@ let package = Package(
     targets: [
         .target(name: "ZaloProfilesCore"),
         .executableTarget(name: "zalo-profiles", dependencies: ["ZaloProfilesCore"]),
-        .executableTarget(name: "ZaloSwitcher", dependencies: ["ZaloProfilesCore"]),
+        .executableTarget(
+            name: "ZaloSwitcher",
+            dependencies: ["ZaloProfilesCore"],
+            linkerSettings: [.linkedFramework("WebKit")]
+        ),
         .testTarget(name: "ZaloProfilesCoreTests", dependencies: ["ZaloProfilesCore"]),
     ]
 )
