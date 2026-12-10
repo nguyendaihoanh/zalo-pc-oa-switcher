@@ -8,6 +8,12 @@ VERSION="1.3.0"   # shown in Finder; raise it, and BUILD, for every release
 BUILD="4"
 
 ARCHS=(--arch arm64 --arch x86_64)
+DEV_DIR="$(xcode-select -p 2>/dev/null || true)"
+if [[ -z "$DEV_DIR" || ! -d "$DEV_DIR/../SharedFrameworks/XCBuild.framework" ]]; then
+    HOST_ARCH="$(uname -m)"
+    echo "Đang dùng Command Line Tools — build bản native cho kiến trúc máy hiện tại ($HOST_ARCH)."
+    ARCHS=(--arch "$HOST_ARCH")
+fi
 swift build -c release "${ARCHS[@]}" --product ZaloSwitcher
 swift build -c release "${ARCHS[@]}" --product zalo-profiles
 BIN="$(swift build -c release "${ARCHS[@]}" --show-bin-path)"

@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -9,12 +11,19 @@ namespace ZaloSwitcher;
 public partial class MainWindow : Window
 {
     readonly AppModel _model;
+    readonly OAWorkspaceModel? _oaModel;
 
-    public MainWindow(AppModel model)
+    public MainWindow(AppModel model, OAWorkspaceModel? oaModel = null)
     {
         InitializeComponent();
         _model = model;
+        _oaModel = oaModel;
         DataContext = model;
+        if (oaModel != null)
+        {
+            OARow.DataContext = oaModel;
+            OARow.Visibility = Visibility.Visible;
+        }
         model.PropertyChanged += (_, _) => UpdateBanners();
         UpdateBanners();
     }
@@ -56,6 +65,7 @@ public partial class MainWindow : Window
     void ShowAddMenu(object sender, RoutedEventArgs e) => ShowMenu(sender);
     void ShowAllMenu(object sender, RoutedEventArgs e) => ShowMenu(sender);
     void ShowRowMenu(object sender, RoutedEventArgs e) => ShowMenu(sender);
+    void ShowMenuClicked(object sender, RoutedEventArgs e) => ShowMenu(sender);
 
     void AddAccount(object sender, RoutedEventArgs e) => _model.AddAccount();
     void Restore(object sender, RoutedEventArgs e) => _model.Restore();
@@ -63,5 +73,20 @@ public partial class MainWindow : Window
     void CloseAll(object sender, RoutedEventArgs e) => _model.CloseAll();
     void SaveCurrent(object sender, RoutedEventArgs e) => _model.SaveCurrent();
     void CancelCopy(object sender, RoutedEventArgs e) => _model.CancelCopy();
-    void ShowSettings(object sender, RoutedEventArgs e) => new SettingsWindow(_model) { Owner = this }.ShowDialog();
+    void ShowSettings(object sender, RoutedEventArgs e) => new SettingsWindow(_model, _oaModel) { Owner = this }.ShowDialog();
+
+    void OpenOAClicked(object sender, RoutedEventArgs e) => ((App)Application.Current).ShowOAWorkspace();
+    void CloseOAClicked(object sender, RoutedEventArgs e) => ((App)Application.Current).CloseOAWorkspace();
+
+    void ConfigureOAClicked(object sender, RoutedEventArgs e)
+    {
+        if (_oaModel == null) return;
+        new OASettingsWindow(_oaModel) { Owner = this }.ShowDialog();
+    }
+
+    void OpenOAConfigFolderClicked(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(OAWorkspaceConfigStore.ProfilesFolderPath);
+        Process.Start("explorer.exe", $"\"{OAWorkspaceConfigStore.ProfilesFolderPath}\"");
+    }
 }

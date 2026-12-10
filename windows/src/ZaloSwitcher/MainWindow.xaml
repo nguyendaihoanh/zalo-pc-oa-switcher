@@ -186,6 +186,67 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
+                <!-- Zalo OA Workspace card. -->
+                <Border x:Name="OARow" Margin="0,0,0,12" Visibility="Collapsed">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWindowOpen}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource OpenBorderBrush}" />
+                                    <Setter Property="BorderThickness" Value="1.5" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="42" Height="42" Margin="0,0,14,0" VerticalAlignment="Center">
+                            <Ellipse Fill="{StaticResource AccentBrush}" />
+                            <TextBlock Text="OA" Foreground="White" FontWeight="SemiBold" FontSize="15"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Ellipse Width="13" Height="13" Fill="{StaticResource GreenBrush}" Stroke="White" StrokeThickness="2"
+                                     HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                     Visibility="{Binding IsWindowOpen, Converter={StaticResource Visible}}" />
+                        </Grid>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding CardTitle}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <Grid Margin="8,0,0,0" VerticalAlignment="Center">
+                                    <Border Background="{Binding StateBrush}" Opacity="0.13" CornerRadius="9" />
+                                    <TextBlock Text="{Binding StateText}" Foreground="{Binding StateBrush}" FontSize="12" FontWeight="SemiBold" Margin="8,1,8,2" />
+                                </Grid>
+                                <Grid Margin="6,0,0,0" VerticalAlignment="Center">
+                                    <Border Background="{StaticResource AccentBrush}" Opacity="0.13" CornerRadius="9" />
+                                    <TextBlock Text="OA" Foreground="{StaticResource AccentBrush}" FontSize="12" FontWeight="SemiBold" Margin="8,1,8,2" />
+                                </Grid>
+                            </StackPanel>
+                            <TextBlock Text="{Binding Details}" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"
+                                       TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                            <Button Style="{StaticResource SecondaryButton}" Content="Hiện" Click="OpenOAClicked" Margin="0,0,8,0"
+                                    Visibility="{Binding IsWindowOpen, Converter={StaticResource Visible}}" />
+                            <Button Style="{StaticResource SecondaryButton}" Content="Đóng" Click="CloseOAClicked" Margin="0,0,8,0"
+                                    Visibility="{Binding IsWindowOpen, Converter={StaticResource Visible}}" />
+                            <Button Style="{StaticResource PrimaryButton}" Content="Mở OA" Click="OpenOAClicked" Margin="0,0,8,0"
+                                    Visibility="{Binding IsClosed, Converter={StaticResource Visible}}" />
+                            <Button Style="{StaticResource GhostButton}" Click="ShowMenuClicked" ToolTip="Thêm">
+                                <TextBlock Text="&#xE712;" FontFamily="{StaticResource IconFont}" FontSize="15" />
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Cấu hình Zalo OA…" Click="ConfigureOAClicked" />
+                                        <MenuItem Header="Mở thư mục cấu hình…" Click="OpenOAConfigFolderClicked" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
                 <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0" LineHeight="19"
                            Text="Mỗi tài khoản chạy trong một cửa sổ Zalo riêng, cùng lúc với các tài khoản khác, và không cần đăng nhập lại. “Zalo chính” là tài khoản mở ra khi bạn bấm biểu tượng Zalo trên màn hình nền hoặc thanh tác vụ. Gọi thoại và gọi video chỉ ổn định ở một cửa sổ Zalo tại một thời điểm." />
             </StackPanel>

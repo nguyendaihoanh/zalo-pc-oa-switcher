@@ -14,16 +14,17 @@ static class Screenshots
     {
         Directory.CreateDirectory(folder);
         var model = new AppModel(Demo.MakeManager(), new Settings(), isDemo: false);
+        var oaModel = new OAWorkspaceModel(isDemo: true);
         model.RefreshNow();
 
-        var main = new MainWindow(model) { Left = -20000, Top = -20000, ShowActivated = false, ShowInTaskbar = false };
+        var main = new MainWindow(model, oaModel) { Left = -20000, Top = -20000, ShowActivated = false, ShowInTaskbar = false };
         main.Show();
         Save(main, Path.Combine(folder, "cua-so-chinh-windows.png"));
 
         model.ShowDemoProgress("Đang sao lưu Cửa hàng Hoa Mai… 42% (903 MB / 2,15 GB)", 0.42);
         Save(main, Path.Combine(folder, "sao-luu-windows.png"));
 
-        var settings = new SettingsWindow(model) { Left = -20000, Top = -20000, ShowActivated = false, ShowInTaskbar = false };
+        var settings = new SettingsWindow(model, oaModel) { Left = -20000, Top = -20000, ShowActivated = false, ShowInTaskbar = false };
         settings.Show();
         Save(settings, Path.Combine(folder, "cai-dat-windows.png"));
         settings.Close();

@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using ZaloProfiles.Core;
@@ -7,11 +9,18 @@ namespace ZaloSwitcher;
 public partial class SettingsWindow : Window
 {
     readonly AppModel _model;
+    readonly OAWorkspaceModel? _oaModel;
 
-    public SettingsWindow(AppModel model)
+    public SettingsWindow(AppModel model, OAWorkspaceModel? oaModel = null)
     {
         InitializeComponent();
         _model = model;
+        _oaModel = oaModel;
+        if (oaModel == null)
+        {
+            OASectionLabel.Visibility = Visibility.Collapsed;
+            OASectionCard.Visibility = Visibility.Collapsed;
+        }
         TrayIcon.IsChecked = model.Settings.ShowTrayIcon;
         OpenAtLogin.IsChecked = App.Current.OpenAtLogin;
         OpenAllAtLogin.IsChecked = model.Settings.OpenAllAtLogin;
@@ -54,5 +63,15 @@ public partial class SettingsWindow : Window
 
     void ShowProfiles(object sender, RoutedEventArgs e) => _model.ShowProfilesFolder();
     void ShowZaloData(object sender, RoutedEventArgs e) => _model.ShowZaloDataFolder();
+    void ConfigureOA(object sender, RoutedEventArgs e)
+    {
+        if (_oaModel == null) return;
+        new OASettingsWindow(_oaModel) { Owner = this }.ShowDialog();
+    }
+    void ShowOAFolder(object sender, RoutedEventArgs e)
+    {
+        Directory.CreateDirectory(OAWorkspaceConfigStore.ProfilesFolderPath);
+        Process.Start("explorer.exe", $"\"{OAWorkspaceConfigStore.ProfilesFolderPath}\"");
+    }
     void Done(object sender, RoutedEventArgs e) => Close();
 }

@@ -216,7 +216,7 @@ namespace ZaloSwitcherSetup
                 key.SetValue("DisplayIcon", exe + ",0");
                 key.SetValue("InstallLocation", Installation.Folder);
                 key.SetValue("UninstallString", $"\"{exe}\" --uninstall");
-                key.SetValue("URLInfoAbout", "https://github.com/ducngfi/zalo-multi-accounts");
+                key.SetValue("URLInfoAbout", "https://github.com/nguyendaihoanh/zalo-pc-oa-switcher");
                 key.SetValue("NoModify", 1, RegistryValueKind.DWord);
                 key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
                 key.SetValue("EstimatedSize", (int)(DirectorySize(Installation.Folder) / 1024), RegistryValueKind.DWord);

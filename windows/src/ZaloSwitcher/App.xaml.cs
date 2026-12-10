@@ -8,7 +8,9 @@ public partial class App : Application
     public static new App Current => (App)Application.Current;
 
     AppModel? _model;
+    OAWorkspaceModel? _oaModel;
     MainWindow? _window;
+    OAWorkspaceWindow? _oaWindow;
     Tray? _tray;
     Mutex? _single;
     EventWaitHandle? _showSignal;
@@ -16,6 +18,7 @@ public partial class App : Application
     bool _isDemo;
 
     public bool IsQuitting { get; private set; }
+    public OAWorkspaceModel? OAModel => _oaModel;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -64,9 +67,10 @@ public partial class App : Application
         }
         var settings = Settings.Load(_isDemo);
         _model = new AppModel(manager, settings, _isDemo);
-        _window = new MainWindow(_model);
+        _oaModel = new OAWorkspaceModel(_isDemo);
+        _window = new MainWindow(_model, _oaModel);
         MainWindow = _window;
-        _tray = new Tray(_model, ShowMainWindow, () => Quit());
+        _tray = new Tray(_model, _oaModel, ShowMainWindow, ShowOAWorkspace, CloseOAWorkspace, () => Quit());
         UpdateTrayIcon();
         _model.Start();
 
@@ -89,6 +93,31 @@ public partial class App : Application
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
         _window.Activate();
         _model?.Refresh();
+    }
+
+    public void ShowOAWorkspace()
+    {
+        if (_oaModel == null) return;
+        if (_oaWindow == null)
+        {
+            _oaWindow = new OAWorkspaceWindow(_oaModel, ShowMainWindow);
+            _oaWindow.Closed += (_, _) => _oaWindow = null;
+        }
+        _oaModel.MarkOpened();
+        _oaWindow.Show();
+        if (_oaWindow.WindowState == WindowState.Minimized) _oaWindow.WindowState = WindowState.Normal;
+        _oaWindow.Activate();
+    }
+
+    public void CloseOAWorkspace()
+    {
+        if (_oaWindow != null)
+        {
+            var w = _oaWindow;
+            _oaWindow = null;
+            w.Close();
+        }
+        _oaModel?.MarkClosed();
     }
 
     public void UpdateTrayIcon()
@@ -115,6 +144,7 @@ public partial class App : Application
         }
         IsQuitting = true;
         _tray?.Dispose();
+        _oaWindow?.Close();
         _window?.Close();
         Shutdown();
         return true;

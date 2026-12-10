@@ -9,15 +9,27 @@ namespace ZaloSwitcher;
 public sealed class Tray : IDisposable
 {
     readonly AppModel _model;
+    readonly OAWorkspaceModel? _oaModel;
     readonly Action _showWindow;
+    readonly Action? _openOA;
+    readonly Action? _closeOA;
     readonly Action _quit;
     readonly Forms.NotifyIcon _icon;
     readonly Forms.ContextMenuStrip _menu = new();
 
-    public Tray(AppModel model, Action showWindow, Action quit)
+    public Tray(
+        AppModel model,
+        OAWorkspaceModel? oaModel,
+        Action showWindow,
+        Action? openOA,
+        Action? closeOA,
+        Action quit)
     {
         _model = model;
+        _oaModel = oaModel;
         _showWindow = showWindow;
+        _openOA = openOA;
+        _closeOA = closeOA;
         _quit = quit;
         using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/AppIcon.ico"))!.Stream;
         _icon = new Forms.NotifyIcon
@@ -68,6 +80,20 @@ public sealed class Tray : IDisposable
         }
         items.Add(new Forms.ToolStripSeparator());
         items.Add(Item("Mở cửa sổ Zalo Switcher…", _showWindow, bold: true));
+        if (_oaModel != null && _openOA != null && _closeOA != null)
+        {
+            if (_oaModel.IsWindowOpen)
+            {
+                var showOa = Item("Hiện Zalo OA…", _openOA);
+                showOa.Checked = true;
+                items.Add(showOa);
+                items.Add(Item("Đóng Zalo OA", _closeOA));
+            }
+            else
+            {
+                items.Add(Item("Mở Zalo OA…", _openOA));
+            }
+        }
         items.Add(new Forms.ToolStripSeparator());
 
         var idle = _model.IsIdle;

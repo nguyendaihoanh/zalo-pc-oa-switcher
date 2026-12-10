@@ -1,0 +1,124 @@
+<Window x:Class="ZaloSwitcher.OASettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cấu hình Zalo OA" Width="600" Height="680" ResizeMode="CanResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Icon="AppIcon.ico"
+        Background="{StaticResource WindowBrush}" FontFamily="Segoe UI" FontSize="13.5" Foreground="{StaticResource TextBrush}">
+    <Window.Resources>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="4,0,0,6" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+            <Setter Property="Margin" Value="0,6,0,3" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="18,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SecondaryButton}" Content="Hủy" IsCancel="True" Click="Cancel" Margin="0,0,8,0" />
+                <Button Style="{StaticResource PrimaryButton}" Content="Lưu &amp; Đồng bộ" IsDefault="True" Click="Save" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <TextBlock Text="Zalo Official Account" Style="{StaticResource Section}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Tên hiển thị OA" Style="{StaticResource FieldLabel}" Margin="0,0,0,3" />
+                        <TextBox x:Name="OaNameBox" Style="{StaticResource InputBox}" Tag="Ví dụ: Cửa hàng ABC" />
+
+                        <TextBlock Text="Zalo OA ID (tùy chọn)" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="OaIdBox" Style="{StaticResource InputBox}" Tag="Chỉ dùng để tạo link zalo.me/<id>" />
+
+                        <TextBlock Text="Website (tùy chọn)" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="WebsiteBox" Style="{StaticResource InputBox}" Tag="https://example.com" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Thông tin cửa hàng / Doanh nghiệp (tùy chọn)" Style="{StaticResource Section}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Tên đơn vị / Shop" Style="{StaticResource FieldLabel}" Margin="0,0,0,3" />
+                        <TextBox x:Name="CompanyNameBox" Style="{StaticResource InputBox}" />
+
+                        <TextBlock Text="Mã số thuế" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="TaxCodeBox" Style="{StaticResource InputBox}" />
+
+                        <TextBlock Text="Địa chỉ" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="AddressBox" Style="{StaticResource InputBox}" />
+
+                        <TextBlock Text="Tài khoản ngân hàng" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="BankBox" Style="{StaticResource InputBox}" Tag="Ngân hàng — STK — Chủ TK" />
+
+                        <TextBlock Text="Hotline / Zalo" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="HotlineBox" Style="{StaticResource InputBox}" />
+
+                        <TextBlock Text="Email" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="EmailBox" Style="{StaticResource InputBox}" />
+
+                        <TextBlock Text="Ghi chú hóa đơn / thanh toán" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="InvoiceNoteBox" Style="{StaticResource InputBox}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Báo giá &amp; Thuế" Style="{StaticResource Section}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <CheckBox x:Name="ShowTaxBox" Content="Hiển thị tách giá trước VAT" Margin="0,0,0,8" />
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBox x:Name="TaxRateBox" DockPanel.Dock="Right" Width="80" Style="{StaticResource InputBox}" />
+                            <TextBlock Text="Thuế suất VAT mặc định (%)" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel>
+                            <TextBox x:Name="ThresholdBox" DockPanel.Dock="Right" Width="140" Style="{StaticResource InputBox}" />
+                            <TextBlock Text="Ngưỡng nhắc chuyển khoản (VNĐ)" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Nguồn dữ liệu cục bộ (tùy chọn)" Style="{StaticResource Section}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Danh mục sản phẩm (File JSON hoặc Thư mục)" Style="{StaticResource FieldLabel}" Margin="0,0,0,3" />
+                        <DockPanel Margin="0,0,0,6">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                <Button Style="{StaticResource SecondaryButton}" Content="File…" Padding="10,4" Click="PickProductsFile" Margin="0,0,4,0" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Thư mục…" Padding="10,4" Click="PickProductsFolder" Margin="0,0,4,0" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Xóa" Padding="10,4" Click="ClearProductsPath" />
+                            </StackPanel>
+                            <TextBox x:Name="ProductsPathBox" Style="{StaticResource InputBox}" IsReadOnly="True" />
+                        </DockPanel>
+
+                        <TextBlock Text="Thư mục ảnh sản phẩm" Style="{StaticResource FieldLabel}" />
+                        <DockPanel Margin="0,0,0,6">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                <Button Style="{StaticResource SecondaryButton}" Content="Chọn…" Padding="10,4" Click="PickMediaFolder" Margin="0,0,4,0" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Xóa" Padding="10,4" Click="ClearMediaPath" />
+                            </StackPanel>
+                            <TextBox x:Name="MediaPathBox" Style="{StaticResource InputBox}" IsReadOnly="True" />
+                        </DockPanel>
+
+                        <TextBlock Text="File kịch bản CSKH (.json)" Style="{StaticResource FieldLabel}" />
+                        <DockPanel Margin="0,0,0,10">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                <Button Style="{StaticResource SecondaryButton}" Content="Chọn…" Padding="10,4" Click="PickPlaybookFile" Margin="0,0,4,0" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Xóa" Padding="10,4" Click="ClearPlaybookPath" />
+                            </StackPanel>
+                            <TextBox x:Name="PlaybookPathBox" Style="{StaticResource InputBox}" IsReadOnly="True" />
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource SecondaryButton}" Content="Tạo bộ file mẫu…" Padding="12,5" Click="ExportSamples" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource SecondaryButton}" Content="Mở thư mục cấu hình" Padding="12,5" Click="OpenConfigFolder" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

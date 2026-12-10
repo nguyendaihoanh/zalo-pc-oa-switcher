@@ -1,0 +1,58 @@
+name: macOS release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release to add the macOS files to, e.g. v1.3.0 (empty: only build)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the version
+        if: env.TAG != ''
+        run: |
+          VERSION="$(grep -E '^VERSION=' macos/scripts/build.sh | head -n 1 | cut -d'"' -f2)"
+          if [[ "$TAG" != "v$VERSION" ]]; then
+            echo "Tag $TAG must match macos/scripts/build.sh VERSION=$VERSION" >&2
+            exit 1
+          fi
+
+      - name: Run unit tests
+        run: swift test --package-path macos
+
+      - name: Build and package macOS release
+        run: ./macos/scripts/release.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zalo-switcher-macos
+          path: macos/build/release/
+          if-no-files-found: error
+
+      - name: Add the files to the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" macos/build/release/* --clobber
+          else
+            VERSION="${TAG#v}"
+            gh release create "$TAG" macos/build/release/* --draft --verify-tag \
+              --title "Zalo Switcher $VERSION" \
+              --notes "Bản macOS: tải **Zalo-Switcher-$VERSION-macOS.zip**."
+          fi

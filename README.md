@@ -2,7 +2,7 @@
 
 # Zalo Switcher
 
-Dùng nhiều tài khoản Zalo PC cùng lúc trên một máy Mac (và Windows), **kèm cửa sổ Zalo OA Workspace & Trợ lý CSKH tích hợp ngay trên macOS**. Mỗi tài khoản cá nhân mở trong một cửa sổ Zalo riêng, đã đăng nhập sẵn và nhận tin nhắn như bình thường; song song đó, cửa sổ Zalo OA chạy phiên web `oa.zalo.me` độc lập để chat và chốt đơn ngay trong cùng ứng dụng.
+Dùng nhiều tài khoản Zalo PC cùng lúc trên một máy Mac và Windows, **kèm cửa sổ Zalo OA Workspace & Trợ lý CSKH tích hợp trên cả macOS và Windows**. Mỗi tài khoản cá nhân mở trong một cửa sổ Zalo riêng, đã đăng nhập sẵn và nhận tin nhắn như bình thường; song song đó, cửa sổ Zalo OA chạy phiên web `oa.zalo.me` độc lập để chat và chốt đơn ngay trong cùng ứng dụng.
 
 <p align="center"><img src="docs/screenshots/song-song.png" width="860" alt="Hai tài khoản Zalo mở cùng lúc, mỗi tài khoản một cửa sổ, với cửa sổ Zalo Switcher ở giữa"></p>
 <p align="center"><sub>Minh họa với dữ liệu giả lập.</sub></p>
@@ -26,7 +26,7 @@ Có hai cách dùng, chung một mã nguồn:
 - [Cách hoạt động](#cách-hoạt-động)
 - [Cài đặt](#cài-đặt)
 - [Sử dụng](#sử-dụng)
-- [Zalo OA Workspace & Trợ lý CSKH (macOS)](#zalo-oa-workspace--trợ-lý-cskh-macos)
+- [Zalo OA Workspace & Trợ lý CSKH](#zalo-oa-workspace--trợ-lý-cskh)
 - [Bản demo](#bản-demo)
 - [Dùng bằng dòng lệnh](#dùng-bằng-dòng-lệnh)
 - [Dung lượng ổ đĩa](#dung-lượng-ổ-đĩa)
@@ -110,7 +110,7 @@ Toàn bộ quy tắc, kể cả định dạng tệp, có trong [docs/how-it-wor
 
 Bạn cần macOS 13 trở lên và ứng dụng Zalo cho máy tính. Zalo Switcher chạy trên máy Mac dùng chip Apple và chip Intel.
 
-1. Tải tệp **Zalo-Switcher-…-macOS.zip** từ [bản phát hành mới nhất](https://github.com/ducngfi/zalo-multi-accounts/releases/latest).
+1. Tải tệp **Zalo-Switcher-…-macOS.zip** từ [bản phát hành mới nhất](https://github.com/nguyendaihoanh/zalo-pc-oa-switcher/releases/latest).
 2. Mở tệp zip (Safari tự mở giúp bạn) và kéo **Zalo Switcher.app** vào thư mục **Ứng dụng** (Applications).
 3. Mở Zalo Switcher. Lần đầu tiên, macOS sẽ hiện cảnh báo bảo mật: xem mục ngay dưới.
 4. Cửa sổ Zalo Switcher sẽ mở ra. Hãy [lưu tài khoản đầu tiên](#sử-dụng).
@@ -168,7 +168,7 @@ git clone https://github.com/nguyendaihoanh/zalo-pc-oa-switcher.git
 zalo-pc-oa-switcher/macos/scripts/install.sh
 ```
 
-Lệnh này build ứng dụng và công cụ dòng lệnh, cài `~/Applications/Zalo Switcher.app` và `~/.local/bin/zalo-profiles`, rồi mở ứng dụng. Ứng dụng tự build trên máy của bạn mở được ngay, không có cảnh báo bảo mật. Nếu máy chỉ cài Command Line Tools (Apple Silicon), dùng `macos/scripts/build_local.sh`; nếu cài Xcode đầy đủ, dùng `macos/scripts/build.sh` (kết quả nằm trong `macos/build/`).
+Lệnh này build ứng dụng và công cụ dòng lệnh, cài `~/Applications/Zalo Switcher.app` và `~/.local/bin/zalo-profiles`, rồi mở ứng dụng (tự nhận diện Command Line Tools hoặc Xcode đầy đủ, không cần cấu hình thêm). Ứng dụng tự build trên máy của bạn mở được ngay, không có cảnh báo bảo mật. Muốn build mà không cài, chạy `macos/scripts/build.sh` (kết quả nằm trong `macos/build/`).
 
 ## Sử dụng
 
@@ -217,21 +217,22 @@ Bấm **Cài đặt** trong cửa sổ (hoặc ⌘,) để:
 
 <p align="center"><img src="docs/screenshots/cua-so-chinh-toi.png" width="560" alt="Cửa sổ Zalo Switcher ở giao diện tối"></p>
 
-## Zalo OA Workspace & Trợ lý CSKH (macOS)
+## Zalo OA Workspace & Trợ lý CSKH
 
-Trên macOS, cửa sổ chính hiển thị thêm thẻ **Zalo Official Account** ngay bên dưới danh sách tài khoản Zalo PC (cùng mục **Mở Zalo OA…** / **Đóng Zalo OA** trong thanh menu và phím tắt `⌘1`).
+Trên cả **macOS** và **Windows**, cửa sổ chính hiển thị thêm thẻ **Zalo Official Account** ngay bên dưới danh sách tài khoản Zalo PC (cùng mục **Mở Zalo OA…** / **Đóng Zalo OA** trong thanh menu / khay hệ thống).
 
-- **Cửa sổ Zalo OA độc lập (`WKWebView`):** Mở trực tiếp `oa.zalo.me/chat`, `oa.zalo.me/manage` và `oa.zalo.me/manage/setting` với bộ nhớ cookie riêng, không can thiệp DOM của Zalo.
-- **Theo dõi dung lượng & giải phóng RAM:** Thẻ OA hiển thị dung lượng bộ nhớ đệm (`WebKit` / `Caches`) và mức RAM đang dùng; khi bấm **Đóng**, cửa sổ WebView được giải phóng hoàn toàn để tiết kiệm RAM nhưng vẫn giữ nguyên phiên đăng nhập.
+- **Cửa sổ Zalo OA độc lập (`WKWebView` trên macOS / `WebView2` trên Windows):** Mở trực tiếp `oa.zalo.me/chat`, `oa.zalo.me/manage` và `oa.zalo.me/manage/setting` với bộ nhớ cookie riêng, không can thiệp DOM của Zalo.
+- **Theo dõi dung lượng & giải phóng RAM:** Thẻ OA hiển thị dung lượng bộ nhớ đệm và mức RAM đang dùng; khi bấm **Đóng**, cửa sổ WebView được giải phóng hoàn toàn để tiết kiệm RAM nhưng vẫn giữ nguyên phiên đăng nhập.
 - **Sidecar CSKH bật/tắt tùy ý gồm 4 tab:**
   1. **Sản phẩm:** Đọc danh mục JSON cục bộ, lọc theo nhóm hàng, chọn biến thể/số lượng, tính nhanh tổng tiền (tùy chọn tách trước VAT) và chép báo giá một chạm.
   2. **Kịch bản:** Bộ câu trả lời nhanh (`/chao`, `/tu-van`, `/bao-gia`...) và truy vấn `#baogia`, `#diachi` hỗ trợ biến động (`{{ten_shop}}`, `{{hotline}}`, `{{email}}`, `{{website}}`, `{{dia_chi}}`, `{{ngan_hang}}`, `{{mst}}`).
-  3. **Ảnh SP:** Xem lưới ảnh theo sản phẩm và bấm **Chép ảnh (⌘V)** để dán thẳng vào khung chat OA hoặc mở qua hộp thoại chọn tệp.
+  3. **Ảnh SP:** Xem lưới ảnh theo sản phẩm và bấm **Chép ảnh** để dán thẳng (`⌘V` / `Ctrl+V`) vào khung chat OA hoặc mở qua hộp thoại chọn tệp.
   4. **Thông tin:** Chép nhanh thông tin cửa hàng, MST, địa chỉ, tài khoản ngân hàng và mẫu thông tin thanh toán / xuất hóa đơn.
 - **Tự cấu hình không cần sửa code:** Bấm **Cấu hình** ngay trong thanh công cụ OA (hoặc **⋯ → Cấu hình Zalo OA…** ở thẻ OA) để điền thông tin cửa hàng, liên kết file/thư mục JSON riêng, hoặc bấm **Tạo bộ file mẫu…** để xuất `products.example.json` và `playbooks.example.json`. Cấu hình được lưu tại:
 
 ```text
-~/Library/Application Support/Zalo Profiles/oa-workspace.json
+macOS:   ~/Library/Application Support/Zalo Profiles/oa-workspace.json
+Windows: %LOCALAPPDATA%\Zalo Profiles\oa-workspace.json
 ```
 
 Thư mục [`examples/`](examples) đi kèm các tệp JSON mẫu (`oa-workspace.example.json`, `products.example.json`, `playbooks.example.json`) để tham khảo định dạng.
@@ -332,7 +333,7 @@ Ngày 21/10/2026, với bản 1.2.0, một tài khoản được mở rồi đó
 
 Bản Windows dùng với Zalo cho máy tính bản Windows, và làm được những việc như bản macOS: mở mỗi tài khoản trong một cửa sổ Zalo riêng, đặt Zalo chính, sao lưu và khôi phục, cùng công cụ dòng lệnh `zalo-profiles.exe` với các lệnh như trên.
 
-**Cài đặt.** Tải `ZaloSwitcher-Setup-<phiên bản>.exe` từ [bản phát hành mới nhất](https://github.com/ducngfi/zalo-multi-accounts/releases/latest) rồi mở nó. Ứng dụng được cài cho riêng tài khoản Windows của bạn (không cần quyền quản trị, không cần cài .NET), có trong menu Start, và gỡ được trong **Cài đặt → Ứng dụng**; gỡ cài đặt không xóa Zalo hay các tài khoản đã lưu. Muốn chạy mà không cài, tải `ZaloSwitcher-<phiên bản>-windows-x64.zip`, giải nén rồi mở `ZaloSwitcher.exe`. Các tệp không được ký số, nên ở lần mở đầu tiên Windows SmartScreen có thể hiện “Windows đã bảo vệ máy tính của bạn”: bấm **Thông tin khác** rồi **Vẫn chạy**. Muốn tự build, xem [windows/README.md](windows/README.md).
+**Cài đặt.** Tải `ZaloSwitcher-Setup-<phiên bản>.exe` từ [bản phát hành mới nhất](https://github.com/nguyendaihoanh/zalo-pc-oa-switcher/releases/latest) rồi mở nó. Ứng dụng được cài cho riêng tài khoản Windows của bạn (không cần quyền quản trị, không cần cài .NET), có trong menu Start, và gỡ được trong **Cài đặt → Ứng dụng**; gỡ cài đặt không xóa Zalo hay các tài khoản đã lưu. (Lưu ý: tính năng Zalo OA cần Microsoft Edge WebView2 Runtime, có sẵn trên Windows 10/11 mới). Muốn chạy mà không cài, tải `ZaloSwitcher-<phiên bản>-windows-x64.zip`, giải nén rồi mở `ZaloSwitcher.exe`. Các tệp không được ký số, nên ở lần mở đầu tiên Windows SmartScreen có thể hiện “Windows đã bảo vệ máy tính của bạn”: bấm **Thông tin khác** rồi **Vẫn chạy**. Muốn tự build, xem [windows/README.md](windows/README.md).
 
 Những chỗ khác bản macOS:
 
@@ -377,7 +378,7 @@ Mỗi nền tảng giữ mã nguồn, script build và kiểm thử trong thư m
 ## Nguồn & Bản quyền
 
 - **Kho mã nguồn gốc:** [ducngfi/zalo-multi-accounts](https://github.com/ducngfi/zalo-multi-accounts) — tác giả `ducngfi` (2026), phát hành theo giấy phép **MIT License**.
-- **Phần bổ sung trong phiên bản này (đồng phát triển bởi `nguyendaihoanh` cùng Google Gemini / Antigravity):** Tích hợp cửa sổ **Zalo OA Workspace** (`WKWebView` độc lập, đo dung lượng cache & RAM, giải phóng WebView khi đóng) và **Sidecar CSKH** cấu hình linh hoạt cho người dùng cuối qua giao diện Settings và tệp JSON ngoài.
+- **Phần bổ sung trong phiên bản này (đồng phát triển bởi `nguyendaihoanh` cùng Google Gemini / Antigravity):** Tích hợp cửa sổ **Zalo OA Workspace** (`WKWebView` trên macOS, `WebView2` trên Windows; đo dung lượng cache & RAM, giải phóng WebView khi đóng) và **Sidecar CSKH** cấu hình linh hoạt cho người dùng cuối qua giao diện Settings và tệp JSON ngoài trên cả hai nền tảng.
 
 ## Giấy phép
 

@@ -69,6 +69,20 @@
             </StackPanel>
         </Border>
 
+        <TextBlock x:Name="OASectionLabel" Text="Zalo OA" Style="{StaticResource Section}" />
+        <Border x:Name="OASectionCard" Style="{StaticResource Card}" Margin="0,0,0,16">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Cấu hình…" Click="ConfigureOA" />
+                    <TextBlock Text="Cấu hình Zalo OA &amp; CSKH" VerticalAlignment="Center" />
+                </DockPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Mở trong File Explorer" Click="ShowOAFolder" />
+                    <TextBlock Text="Thư mục dữ liệu OA" VerticalAlignment="Center" />
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
         <Border Style="{StaticResource Card}">
             <StackPanel>
                 <DockPanel>
