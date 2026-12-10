@@ -377,7 +377,7 @@ Mỗi nền tảng giữ mã nguồn, script build và kiểm thử trong thư m
 ## Nguồn & Bản quyền
 
 - **Kho mã nguồn gốc:** [ducngfi/zalo-multi-accounts](https://github.com/ducngfi/zalo-multi-accounts) — tác giả `ducngfi` (2026), phát hành theo giấy phép **MIT License**.
-- **Phần bổ sung trong phiên bản này:** Tích hợp cửa sổ **Zalo OA Workspace** (`WKWebView` độc lập, đo dung lượng cache & RAM, giải phóng WebView khi đóng) và **Sidecar CSKH** cấu hình linh hoạt cho người dùng cuối qua giao diện Settings và tệp JSON ngoài.
+- **Phần bổ sung trong phiên bản này (đồng phát triển bởi `nguyendaihoanh` cùng Google Gemini / Antigravity):** Tích hợp cửa sổ **Zalo OA Workspace** (`WKWebView` độc lập, đo dung lượng cache & RAM, giải phóng WebView khi đóng) và **Sidecar CSKH** cấu hình linh hoạt cho người dùng cuối qua giao diện Settings và tệp JSON ngoài.
 
 ## Giấy phép
 
