@@ -33,7 +33,7 @@
                         <TextBox x:Name="OaNameBox" Style="{StaticResource InputBox}" Tag="Ví dụ: Cửa hàng ABC" />
 
                         <TextBlock Text="Zalo OA ID (tùy chọn)" Style="{StaticResource FieldLabel}" />
-                        <TextBox x:Name="OaIdBox" Style="{StaticResource InputBox}" Tag="Chỉ dùng để tạo link zalo.me/<id>" />
+                        <TextBox x:Name="OaIdBox" Style="{StaticResource InputBox}" Tag="Chỉ dùng để tạo link zalo.me/{id}" />
 
                         <TextBlock Text="Website (tùy chọn)" Style="{StaticResource FieldLabel}" />
                         <TextBox x:Name="WebsiteBox" Style="{StaticResource InputBox}" Tag="https://example.com" />
